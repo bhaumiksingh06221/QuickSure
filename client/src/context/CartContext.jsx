@@ -158,9 +158,11 @@ export function CartProvider({ children }) {
       setItems((prev) => {
         const idx = prev.findIndex((i) => i.variant_id === (variant.id || variant.variant_id));
         if (idx >= 0) {
-          const updated = [...prev];
-          updated[idx].quantity = Math.min(10, updated[idx].quantity + quantity);
-          return updated;
+          return prev.map((item, itemIndex) =>
+            itemIndex === idx
+              ? { ...item, quantity: Math.min(10, item.quantity + quantity) }
+              : item
+          );
         }
         return [
           ...prev,
