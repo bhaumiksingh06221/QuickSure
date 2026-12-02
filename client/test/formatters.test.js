@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { formatDate, formatDateTime } from '../src/utils/formatters.js'
+import { formatCurrency, formatDate, formatDateTime } from '../src/utils/formatters.js'
+
+test('formatCurrency falls back to zero for invalid numeric input', () => {
+  assert.equal(formatCurrency('not-a-number'), formatCurrency(0))
+  assert.equal(formatCurrency(Number.NaN), formatCurrency(0))
+})
+
+test('formatCurrency accepts numeric strings', () => {
+  assert.equal(formatCurrency('125.5'), formatCurrency(125.5))
+})
 
 test('formatDate returns N/A for missing and invalid dates', () => {
   assert.equal(formatDate(''), 'N/A')
