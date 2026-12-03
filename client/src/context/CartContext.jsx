@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import api from '../services/api';
 import { useAuth } from './AuthContext';
 import { STORAGE_KEYS } from '../config/constants';
+import { normalizeGuestCartQuantity } from '../utils/cart';
 
 const CartContext = createContext(null);
 
@@ -155,12 +156,13 @@ export function CartProvider({ children }) {
       }
     } else {
       // Guest local item
+      const addQuantity = normalizeGuestCartQuantity(quantity);
       setItems((prev) => {
         const idx = prev.findIndex((i) => i.variant_id === (variant.id || variant.variant_id));
         if (idx >= 0) {
           return prev.map((item, itemIndex) =>
             itemIndex === idx
-              ? { ...item, quantity: Math.min(10, item.quantity + quantity) }
+              ? { ...item, quantity: Math.min(10, item.quantity + addQuantity) }
               : item
           );
         }
@@ -172,8 +174,8 @@ export function CartProvider({ children }) {
             variant_name: variant.variant_name || variant.title,
             sku: variant.sku || 'SKU-ITEM',
             unit_price: Number(variant.price || 0),
-            quantity,
-            total_price: Number(variant.price || 0) * quantity,
+            quantity: addQuantity,
+            total_price: Number(variant.price || 0) * addQuantity,
             in_stock: true,
           },
         ];

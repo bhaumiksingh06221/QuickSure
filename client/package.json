@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:formatters": "node --test test/formatters.test.js",
+    "test:cart-quantity": "node --test test/cart-quantity.test.js",
     "lint": "eslint src/"
   },
   "dependencies": {
