@@ -195,10 +195,11 @@ export function CartProvider({ children }) {
         throw new Error(err.message || 'Failed to update item quantity');
       }
     } else {
+      const normalizedQuantity = normalizeGuestCartQuantity(quantity);
       setItems((prev) =>
         prev.map((i) =>
           i.id === itemId
-            ? { ...i, quantity, total_price: (i.unit_price || 0) * quantity }
+            ? { ...i, quantity: normalizedQuantity, total_price: (i.unit_price || 0) * normalizedQuantity }
             : i
         )
       );
