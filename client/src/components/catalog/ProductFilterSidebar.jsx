@@ -1,5 +1,5 @@
 import React from 'react';
-import { Filter, RotateCcw, Star, Check } from 'lucide-react';
+import { Filter, RotateCcw, Check } from 'lucide-react';
 
 const PRICE_PRESETS = [
   { label: 'All Prices', min: '', max: '' },
@@ -111,6 +111,9 @@ export default function ProductFilterSidebar({
         <div className="pt-2 flex items-center space-x-2">
           <input
             type="number"
+            min="0"
+            step="0.01"
+            aria-label="Minimum price in rupees"
             placeholder="Min ₹"
             value={minPrice}
             onChange={(e) => onPriceChange(e.target.value, maxPrice)}
@@ -119,6 +122,9 @@ export default function ProductFilterSidebar({
           <span className="text-gray-400 text-xs">-</span>
           <input
             type="number"
+            min="0"
+            step="0.01"
+            aria-label="Maximum price in rupees"
             placeholder="Max ₹"
             value={maxPrice}
             onChange={(e) => onPriceChange(minPrice, e.target.value)}
