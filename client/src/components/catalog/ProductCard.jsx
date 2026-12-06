@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Star, ShoppingBag, Heart, Eye, Check, Shield } from 'lucide-react';
+import { Star, ShoppingBag, Heart, Eye, Check } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
 export default function ProductCard({
@@ -66,7 +66,8 @@ export default function ProductCard({
               <button
                 onClick={handleWishlist}
                 className="p-1.5 text-gray-400 hover:text-rose-500 transition-colors"
-                aria-label="Wishlist"
+                aria-label={isWishlisted ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
+                aria-pressed={isWishlisted}
               >
                 <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-rose-500 text-rose-500' : ''}`} />
               </button>
@@ -174,7 +175,8 @@ export default function ProductCard({
           {/* Wishlist Button */}
           <button
             onClick={handleWishlist}
-            aria-label="Wishlist"
+            aria-label={isWishlisted ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
+            aria-pressed={isWishlisted}
             className="absolute top-2.5 right-2.5 p-2 rounded-full bg-white/80 backdrop-blur-xs hover:bg-white text-gray-500 hover:text-rose-500 transition-colors shadow-xs"
           >
             <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-rose-500 text-rose-500' : ''}`} />
