@@ -142,6 +142,7 @@ export default function CartDrawer({ onOrderPlaced, onRequireAuth, onOpenAccordi
                   onClick={clearCart}
                   className="text-xs text-slate-400 hover:text-rose-600 p-1 rounded transition-colors"
                   title="Clear Cart"
+                  aria-label="Clear shopping cart"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -149,6 +150,7 @@ export default function CartDrawer({ onOrderPlaced, onRequireAuth, onOpenAccordi
               <button
                 onClick={() => setIsCartOpen(false)}
                 className="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 flex items-center justify-center transition-colors"
+                aria-label="Close shopping cart"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -222,6 +224,7 @@ export default function CartDrawer({ onOrderPlaced, onRequireAuth, onOpenAccordi
                         onClick={() => handleRemove(item.id)}
                         className="text-slate-400 hover:text-rose-600 p-0.5 rounded transition-colors"
                         title="Remove"
+                        aria-label={`Remove ${item.variant_name || 'item'} from cart`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -241,6 +244,7 @@ export default function CartDrawer({ onOrderPlaced, onRequireAuth, onOpenAccordi
                         <button
                           onClick={() => handleUpdateQty(item.id, item.quantity, -1)}
                           className="px-2 py-1 text-slate-500 hover:bg-white hover:text-slate-800 transition-colors"
+                          aria-label={`Decrease quantity of ${item.variant_name || 'item'}`}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
@@ -251,6 +255,7 @@ export default function CartDrawer({ onOrderPlaced, onRequireAuth, onOpenAccordi
                           onClick={() => handleUpdateQty(item.id, item.quantity, 1)}
                           disabled={item.quantity >= 10}
                           className="px-2 py-1 text-slate-500 hover:bg-white hover:text-slate-800 transition-colors disabled:opacity-30"
+                          aria-label={`Increase quantity of ${item.variant_name || 'item'}`}
                         >
                           <Plus className="w-3 h-3" />
                         </button>
