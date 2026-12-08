@@ -7,7 +7,6 @@ import {
   ChevronLeft, 
   ChevronRight, 
   Sparkles, 
-  Zap, 
   ArrowRight 
 } from 'lucide-react';
 
@@ -51,6 +50,8 @@ export default function HeroBanner({ onSelectCategory }) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
     }, 6000);
