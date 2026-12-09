@@ -4,7 +4,6 @@ import {
   Star, 
   ShoppingBag, 
   Check, 
-  Truck, 
   ShieldCheck, 
   RotateCcw, 
   Zap, 
@@ -12,7 +11,6 @@ import {
   Layers, 
   Plus, 
   Minus,
-  Sparkles,
   AlertCircle
 } from 'lucide-react';
 import api from '../../services/api';
@@ -28,6 +26,7 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
   const [quantity, setQuantity] = useState(1);
   const [addingToCart, setAddingToCart] = useState(false);
   const [addedSuccess, setAddedSuccess] = useState(false);
+  const [actionError, setActionError] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -43,6 +42,7 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
         const prod = res.data?.product;
         if (prod) {
           setProduct(prod);
+          setQuantity(1);
           // Default to first variant
           if (prod.variants && prod.variants.length > 0) {
             setSelectedVariant(prod.variants[0]);
@@ -65,13 +65,6 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
     };
   }, [slug]);
 
-  // Adjust quantity if exceeds variant stock
-  useEffect(() => {
-    if (selectedVariant && quantity > selectedVariant.stock_quantity && selectedVariant.stock_quantity > 0) {
-      setQuantity(selectedVariant.stock_quantity);
-    }
-  }, [selectedVariant]);
-
   const handleVariantSelect = (variant) => {
     setSelectedVariant(variant);
     setQuantity(1);
@@ -82,11 +75,12 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
 
     try {
       setAddingToCart(true);
+      setActionError(null);
       await addToCart(selectedVariant.id, quantity);
       setAddedSuccess(true);
       setTimeout(() => setAddedSuccess(false), 2500);
     } catch (err) {
-      console.error('Failed to add to cart:', err);
+      setActionError(err.message || 'Could not add this item to your cart. Please try again.');
     } finally {
       setAddingToCart(false);
     }
@@ -96,11 +90,12 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
     if (!selectedVariant || selectedVariant.stock_quantity <= 0 || addingToCart) return;
     try {
       setAddingToCart(true);
+      setActionError(null);
       await addToCart(selectedVariant.id, quantity);
       onClose();
       if (onOpenCart) onOpenCart();
     } catch (err) {
-      console.error('Failed buy now:', err);
+      setActionError(err.message || 'Could not start checkout. Please try again.');
     } finally {
       setAddingToCart(false);
     }
@@ -314,6 +309,11 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
 
               {/* Action Buttons */}
               <div className="pt-4 space-y-2.5">
+                {actionError && (
+                  <p role="alert" className="rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-sm text-rose-700">
+                    {actionError}
+                  </p>
+                )}
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     disabled={!selectedVariant || selectedVariant.stock_quantity <= 0 || addingToCart}
