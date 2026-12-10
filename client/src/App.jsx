@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   ShieldCheck,
   Zap,
@@ -87,6 +87,7 @@ function MainContent() {
   const [totalProducts, setTotalProducts] = useState(0);
   const [loadingProducts, setLoadingProducts] = useState(false);
   const [catalogError, setCatalogError] = useState(null);
+  const productRequestId = useRef(0);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -137,6 +138,7 @@ function MainContent() {
 
   // Debounced product query
   const fetchProducts = useCallback(async () => {
+    const requestId = ++productRequestId.current;
     try {
       setLoadingProducts(true);
       setCatalogError(null);
@@ -160,12 +162,15 @@ function MainContent() {
         prods = prods.filter((p) => p.is_in_stock);
       }
 
+      if (requestId !== productRequestId.current) return;
       setProducts(prods);
       setTotalProducts(res.data?.pagination?.total || prods.length);
     } catch (err) {
-      setCatalogError(err.message || 'Failed to load catalog products');
+      if (requestId === productRequestId.current) {
+        setCatalogError(err.message || 'Failed to load catalog products');
+      }
     } finally {
-      setLoadingProducts(false);
+      if (requestId === productRequestId.current) setLoadingProducts(false);
     }
   }, [page, limit, sortBy, searchTerm, selectedCategory, minPrice, maxPrice, inStockOnly]);
 
