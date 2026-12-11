@@ -11,8 +11,7 @@ import {
   LogIn,
   Menu,
   X,
-  Sparkles,
-  Layers
+  Sparkles
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
@@ -64,6 +63,7 @@ export default function Navbar({
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
+                aria-label="Search products"
                 placeholder="Search over 10,000+ authentic electronics, fashion, and home essentials..."
                 value={searchTerm}
                 onChange={(e) => onSearchChange(e.target.value)}
@@ -229,6 +229,7 @@ export default function Navbar({
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               type="text"
+              aria-label="Search products"
               placeholder="Search products..."
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
