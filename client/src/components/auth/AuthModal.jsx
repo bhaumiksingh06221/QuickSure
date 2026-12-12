@@ -95,11 +95,13 @@ export default function AuthModal({ isOpen, onClose }) {
           <form onSubmit={handleSubmit} className="space-y-4">
             {tab === 'register' && (
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                  <label htmlFor="auth-full-name" className="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
                 <div className="relative">
                   <User className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                   <input
                     type="text"
+                    id="auth-full-name"
+                    autoComplete="name"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
@@ -111,11 +113,13 @@ export default function AuthModal({ isOpen, onClose }) {
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+              <label htmlFor="auth-email" className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 <input
                   type="email"
+                  id="auth-email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -126,11 +130,13 @@ export default function AuthModal({ isOpen, onClose }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+              <label htmlFor="auth-password" className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                 <input
                   type="password"
+                  id="auth-password"
+                  autoComplete={tab === 'login' ? 'current-password' : 'new-password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
