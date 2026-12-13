@@ -216,7 +216,9 @@ export default function Navbar({
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 text-gray-600 hover:text-gray-900"
-              aria-label="Toggle menu"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation-menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -237,6 +239,21 @@ export default function Navbar({
             />
           </div>
         </div>
+        {mobileMenuOpen && (
+          <nav id="mobile-navigation-menu" aria-label="Mobile navigation" className="md:hidden pb-3 grid grid-cols-2 gap-2">
+            {isAuthenticated ? (
+              <>
+                <button onClick={() => { onOpenAccount(); setMobileMenuOpen(false); }} className="rounded-lg border border-gray-200 px-3 py-2 text-left text-sm text-gray-700">My Account</button>
+                <button onClick={() => { onOpenOrders(); setMobileMenuOpen(false); }} className="rounded-lg border border-gray-200 px-3 py-2 text-left text-sm text-gray-700">My Orders</button>
+              </>
+            ) : (
+              <button onClick={() => { onOpenAuth(); setMobileMenuOpen(false); }} className="rounded-lg border border-gray-200 px-3 py-2 text-left text-sm text-gray-700">Sign In</button>
+            )}
+            <button onClick={() => { setIsCartOpen(true); setMobileMenuOpen(false); }} className="rounded-lg border border-gray-200 px-3 py-2 text-left text-sm text-gray-700">
+              Cart{totalItemCount > 0 ? ` (${totalItemCount})` : ''}
+            </button>
+          </nav>
+        )}
       </div>
     </header>
   );
