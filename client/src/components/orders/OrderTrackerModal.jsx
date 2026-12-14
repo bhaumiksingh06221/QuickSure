@@ -1,16 +1,12 @@
 import React, { useState } from 'react';
 import {
   X,
-  Package,
   Truck,
   CheckCircle2,
-  Clock,
   Store,
-  ExternalLink,
   Copy,
   Check,
   ChevronRight,
-  ShieldCheck,
   MapPin
 } from 'lucide-react';
 import { useOrders } from '../../context/OrderContext';
@@ -28,6 +24,7 @@ export default function OrderTrackerModal({ order, onClose }) {
   const [copiedKey, setCopiedKey] = useState(null);
   const [advancingId, setAdvancingId] = useState(null);
   const [localSubOrders, setLocalSubOrders] = useState(order?.sub_orders || []);
+  const [actionError, setActionError] = useState(null);
 
   if (!order) return null;
 
@@ -55,6 +52,7 @@ export default function OrderTrackerModal({ order, onClose }) {
     const nextStatus = STATUS_STEPS[currentIndex + 1].key;
     try {
       setAdvancingId(subOrder.id);
+      setActionError(null);
       await updateSubOrderStatus(subOrder.id, nextStatus, {
         courier_name: subOrder.courier_name || 'BlueDart Express',
         tracking_number: subOrder.tracking_number || `BD-${Math.floor(100000000 + Math.random() * 900000000)}`,
@@ -75,7 +73,7 @@ export default function OrderTrackerModal({ order, onClose }) {
         )
       );
     } catch (err) {
-      console.error('Failed to advance shipment status:', err);
+      setActionError(err.message || 'Could not update the shipment status. Please try again.');
     } finally {
       setAdvancingId(null);
     }
@@ -116,6 +114,11 @@ export default function OrderTrackerModal({ order, onClose }) {
 
         {/* Scrollable Sub-Order Parcels */}
         <div className="overflow-y-auto p-5 sm:p-6 space-y-6 flex-1">
+          {actionError && (
+            <p role="alert" className="rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-sm text-rose-700">
+              {actionError}
+            </p>
+          )}
           {/* Destination Address Pill */}
           <div className="p-3 bg-gray-50 rounded-xl border border-gray-200 flex items-center justify-between text-xs text-gray-700">
             <div className="flex items-center space-x-2">
