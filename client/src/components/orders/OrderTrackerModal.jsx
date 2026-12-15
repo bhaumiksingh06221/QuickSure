@@ -28,10 +28,16 @@ export default function OrderTrackerModal({ order, onClose }) {
 
   if (!order) return null;
 
-  const handleCopy = (text, key) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
+  const handleCopy = async (text, key) => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is unavailable.');
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setActionError(null);
+      setTimeout(() => setCopiedKey(null), 2000);
+    } catch {
+      setActionError('Could not copy the tracking number. Please copy it manually.');
+    }
   };
 
   const getStepIndex = (status) => {
@@ -159,6 +165,7 @@ export default function OrderTrackerModal({ order, onClose }) {
                         <button
                           onClick={() => handleCopy(so.tracking_number, so.id)}
                           className="text-gray-400 hover:text-gray-700 ml-1"
+                          aria-label={copiedKey === so.id ? `Copied tracking number ${so.tracking_number}` : `Copy tracking number ${so.tracking_number}`}
                         >
                           {copiedKey === so.id ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                         </button>
