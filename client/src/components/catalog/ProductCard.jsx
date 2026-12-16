@@ -20,9 +20,15 @@ export default function ProductCard({
 
     try {
       setAdding(true);
-      // If product has a primary variant id, use it, or fallback to known ID pattern
-      const variantId = product.primary_variant_id || product.variants?.[0]?.id || `v0000001-0000-0000-0000-${product.id.slice(-12)}`;
-      await addToCart(variantId, 1);
+      const selectedVariant = product.variants?.find((variant) => variant.id === product.primary_variant_id) || product.variants?.[0] || {};
+      const variantId = product.primary_variant_id || selectedVariant.id || `v0000001-0000-0000-0000-${product.id.slice(-12)}`;
+      await addToCart({
+        ...selectedVariant,
+        id: variantId,
+        variant_name: selectedVariant.variant_name || product.title,
+        sku: selectedVariant.sku || product.sku,
+        price: selectedVariant.price ?? product.min_price ?? product.price ?? 0,
+      }, 1);
       setAdded(true);
       setTimeout(() => setAdded(false), 2000);
     } catch (err) {

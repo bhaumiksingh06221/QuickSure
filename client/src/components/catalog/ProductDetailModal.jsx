@@ -76,7 +76,7 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
     try {
       setAddingToCart(true);
       setActionError(null);
-      await addToCart(selectedVariant.id, quantity);
+      await addToCart(selectedVariant, quantity);
       setAddedSuccess(true);
       setTimeout(() => setAddedSuccess(false), 2500);
     } catch (err) {
@@ -91,7 +91,7 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
     try {
       setAddingToCart(true);
       setActionError(null);
-      await addToCart(selectedVariant.id, quantity);
+      await addToCart(selectedVariant, quantity);
       onClose();
       if (onOpenCart) onOpenCart();
     } catch (err) {

@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import api from '../services/api';
 import { useAuth } from './AuthContext';
 import { STORAGE_KEYS } from '../config/constants';
-import { normalizeGuestCartQuantity } from '../utils/cart';
+import { getCartVariantId, normalizeGuestCartQuantity } from '../utils/cart';
 
 const CartContext = createContext(null);
 
@@ -144,10 +144,13 @@ export function CartProvider({ children }) {
 
   // Add Item to Cart
   const addToCart = async (variant, quantity = 1) => {
+    const variantId = getCartVariantId(variant);
+    const variantDetails = typeof variant === 'object' && variant ? variant : {};
+
     if (isAuthenticated) {
       try {
         await api.post('/cart/items', {
-          variant_id: variant.id || variant.variant_id,
+          variant_id: variantId,
           quantity,
         });
         await refreshCart();
@@ -158,7 +161,7 @@ export function CartProvider({ children }) {
       // Guest local item
       const addQuantity = normalizeGuestCartQuantity(quantity);
       setItems((prev) => {
-        const idx = prev.findIndex((i) => i.variant_id === (variant.id || variant.variant_id));
+        const idx = prev.findIndex((i) => i.variant_id === variantId);
         if (idx >= 0) {
           return prev.map((item, itemIndex) =>
             itemIndex === idx
@@ -170,12 +173,12 @@ export function CartProvider({ children }) {
           ...prev,
           {
             id: `guest-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
-            variant_id: variant.id || variant.variant_id,
-            variant_name: variant.variant_name || variant.title,
-            sku: variant.sku || 'SKU-ITEM',
-            unit_price: Number(variant.price || 0),
+            variant_id: variantId,
+            variant_name: variantDetails.variant_name || variantDetails.title || 'Product Variant',
+            sku: variantDetails.sku || 'SKU-ITEM',
+            unit_price: Number(variantDetails.price || 0),
             quantity: addQuantity,
-            total_price: Number(variant.price || 0) * addQuantity,
+            total_price: Number(variantDetails.price || 0) * addQuantity,
             in_stock: true,
           },
         ];
