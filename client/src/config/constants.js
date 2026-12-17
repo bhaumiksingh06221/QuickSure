@@ -14,3 +14,5 @@ export const API_TIMEOUT_MS = 15000;
 export const DEFAULT_PAGE_SIZE = 12;
 
 export const GST_PERCENTAGE = 0.05;
+
+export const PRODUCT_PLACEHOLDER_IMAGE = '/product-placeholder.svg';

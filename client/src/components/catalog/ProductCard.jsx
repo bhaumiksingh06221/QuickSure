@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Star, ShoppingBag, Heart, Eye, Check } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { PRODUCT_PLACEHOLDER_IMAGE } from '../../config/constants';
 
 export default function ProductCard({
   product,
@@ -51,10 +52,14 @@ export default function ProductCard({
       >
         <div className="relative w-full sm:w-48 h-48 rounded-lg overflow-hidden bg-gray-50 shrink-0">
           <img
-            src={product.primary_image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80'}
+            src={product.primary_image || PRODUCT_PLACEHOLDER_IMAGE}
             alt={product.alt_text || product.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = PRODUCT_PLACEHOLDER_IMAGE;
+            }}
           />
           {product.discount_percentage > 0 && (
             <span className="absolute top-2 left-2 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">
@@ -158,10 +163,14 @@ export default function ProductCard({
         {/* Product Image */}
         <div className="relative aspect-square w-full bg-gray-50 overflow-hidden">
           <img
-            src={product.primary_image || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80'}
+            src={product.primary_image || PRODUCT_PLACEHOLDER_IMAGE}
             alt={product.alt_text || product.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = PRODUCT_PLACEHOLDER_IMAGE;
+            }}
           />
 
           {/* Badges */}

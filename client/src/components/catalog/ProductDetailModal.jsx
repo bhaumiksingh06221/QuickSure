@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import api from '../../services/api';
 import { useCart } from '../../context/CartContext';
+import { PRODUCT_PLACEHOLDER_IMAGE } from '../../config/constants';
 
 export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
   const { addToCart } = useCart();
@@ -49,7 +50,7 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
           }
           // Default to primary or first image
           const primary = prod.images?.find((img) => img.is_primary) || prod.images?.[0];
-          setSelectedImage(primary?.image_url || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80');
+          setSelectedImage(primary?.image_url || PRODUCT_PLACEHOLDER_IMAGE);
         }
       } catch (err) {
         if (!isMounted) return;
@@ -144,6 +145,10 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
                   src={selectedImage}
                   alt={product.title}
                   className="w-full h-full object-cover transition-all duration-300"
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = PRODUCT_PLACEHOLDER_IMAGE;
+                  }}
                 />
                 {selectedVariant && selectedVariant.compare_at_price > selectedVariant.price && (
                   <span className="absolute top-3 left-3 bg-rose-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-md">
@@ -163,7 +168,15 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
                         selectedImage === img.image_url ? 'border-indigo-600 shadow-xs' : 'border-gray-200 opacity-70 hover:opacity-100'
                       }`}
                     >
-                      <img src={img.image_url} alt={img.alt_text || `Thumbnail ${idx}`} className="w-full h-full object-cover" />
+                      <img
+                        src={img.image_url}
+                        alt={img.alt_text || `Thumbnail ${idx}`}
+                        className="w-full h-full object-cover"
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src = PRODUCT_PLACEHOLDER_IMAGE;
+                        }}
+                      />
                     </button>
                   ))}
                 </div>
