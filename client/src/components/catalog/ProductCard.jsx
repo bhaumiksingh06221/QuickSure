@@ -11,6 +11,7 @@ export default function ProductCard({
   const { addToCart, wishlist, toggleWishlist } = useCart();
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
+  const [addError, setAddError] = useState(null);
 
   const isWishlisted = wishlist.includes(product.id);
   const isOutOfStock = product.total_stock <= 0 || !product.is_in_stock;
@@ -21,6 +22,7 @@ export default function ProductCard({
 
     try {
       setAdding(true);
+      setAddError(null);
       const selectedVariant = product.variants?.find((variant) => variant.id === product.primary_variant_id) || product.variants?.[0] || {};
       const variantId = product.primary_variant_id || selectedVariant.id || `v0000001-0000-0000-0000-${product.id.slice(-12)}`;
       await addToCart({
@@ -33,7 +35,7 @@ export default function ProductCard({
       setAdded(true);
       setTimeout(() => setAdded(false), 2000);
     } catch (err) {
-      console.error('Failed to add product to cart:', err);
+      setAddError(err.message || 'Could not add this item to your cart. Please try again.');
     } finally {
       setAdding(false);
     }
@@ -97,6 +99,7 @@ export default function ProductCard({
               <span className="text-xs text-gray-400">•</span>
               <span className="text-xs text-gray-500">Sold by {product.seller_name || 'Verified Vendor'}</span>
             </div>
+            {addError && <p role="alert" className="mt-2 text-xs text-rose-600">{addError}</p>}
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-3">
@@ -217,6 +220,7 @@ export default function ProductCard({
           <div className="text-[11px] text-gray-400 truncate">
             Sold by {product.seller_name || 'Verified Vendor'}
           </div>
+          {addError && <p role="alert" className="text-xs text-rose-600">{addError}</p>}
         </div>
       </div>
 
