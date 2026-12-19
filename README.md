@@ -221,7 +221,7 @@ QuickSure/
 
 ## 👤 Author
 
-**Vaidik Singh** — Full-Stack Developer  
+**Bhaumik Singh** — Full-Stack Developer  
 GitHub: [@vaidiksingh54-web](https://github.com/vaidiksingh54-web)
 
 ---
