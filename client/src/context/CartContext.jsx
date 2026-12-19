@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import api from '../services/api';
 import { useAuth } from './AuthContext';
 import { STORAGE_KEYS } from '../config/constants';
-import { getCartVariantId, normalizeGuestCartQuantity } from '../utils/cart';
+import { addGuestCartQuantity, getCartVariantId, normalizeGuestCartQuantity } from '../utils/cart.js';
 
 const CartContext = createContext(null);
 
@@ -165,7 +165,7 @@ export function CartProvider({ children }) {
         if (idx >= 0) {
           return prev.map((item, itemIndex) =>
             itemIndex === idx
-              ? { ...item, quantity: Math.min(10, item.quantity + addQuantity) }
+              ? addGuestCartQuantity(item, addQuantity)
               : item
           );
         }
