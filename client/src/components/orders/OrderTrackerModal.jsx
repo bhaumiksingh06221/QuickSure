@@ -56,12 +56,14 @@ export default function OrderTrackerModal({ order, onClose }) {
     if (currentIndex >= STATUS_STEPS.length - 1) return;
 
     const nextStatus = STATUS_STEPS[currentIndex + 1].key;
+    const courierName = subOrder.courier_name || 'BlueDart Express';
+    const trackingNumber = subOrder.tracking_number || `BD-${Math.floor(100000000 + Math.random() * 900000000)}`;
     try {
       setAdvancingId(subOrder.id);
       setActionError(null);
       await updateSubOrderStatus(subOrder.id, nextStatus, {
-        courier_name: subOrder.courier_name || 'BlueDart Express',
-        tracking_number: subOrder.tracking_number || `BD-${Math.floor(100000000 + Math.random() * 900000000)}`,
+        courier_name: courierName,
+        tracking_number: trackingNumber,
         notes: `Simulated state change to ${nextStatus}`,
       });
 
@@ -72,8 +74,8 @@ export default function OrderTrackerModal({ order, onClose }) {
             ? {
                 ...so,
                 status: nextStatus,
-                courier_name: so.courier_name || 'BlueDart Express',
-                tracking_number: so.tracking_number || `BD-${Math.floor(100000000 + Math.random() * 900000000)}`,
+                courier_name: courierName,
+                tracking_number: trackingNumber,
               }
             : so
         )
