@@ -235,8 +235,18 @@ export default function Navbar({
               placeholder="Search products..."
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full text-xs pl-9 pr-3 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 bg-gray-50"
+              className="w-full text-xs pl-9 pr-10 py-2 rounded-lg border border-gray-300 focus:border-indigo-500 bg-gray-50"
             />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-gray-400 hover:text-gray-700"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
         {mobileMenuOpen && (
