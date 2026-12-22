@@ -11,6 +11,23 @@ export const formatCurrency = (amount) => {
   }).format(Number.isFinite(numericAmount) ? numericAmount : 0);
 };
 
+export const formatRatingSummary = (rating, reviewCount) => {
+  const numericRating = Number(rating);
+  const numericReviewCount = Number(reviewCount);
+  const hasReviews = Number.isFinite(numericRating) && numericRating > 0 &&
+    Number.isFinite(numericReviewCount) && numericReviewCount > 0;
+
+  if (!hasReviews) {
+    return { hasReviews: false, ratingLabel: 'New', reviewLabel: 'No reviews yet' };
+  }
+
+  return {
+    hasReviews: true,
+    ratingLabel: numericRating.toFixed(1),
+    reviewLabel: `${numericReviewCount} ${numericReviewCount === 1 ? 'review' : 'reviews'}`,
+  };
+};
+
 const parseDate = (dateString) => {
   if (!dateString) return null;
   const date = new Date(dateString);

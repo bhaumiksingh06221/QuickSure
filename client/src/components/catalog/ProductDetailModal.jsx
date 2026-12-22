@@ -16,6 +16,7 @@ import {
 import api from '../../services/api';
 import { useCart } from '../../context/CartContext';
 import { PRODUCT_PLACEHOLDER_IMAGE } from '../../config/constants';
+import { formatRatingSummary } from '../../utils/formatters';
 
 export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
   const { addToCart } = useCart();
@@ -101,6 +102,8 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
       setAddingToCart(false);
     }
   };
+
+  const ratingSummary = formatRatingSummary(product?.rating_avg, product?.rating_count);
 
   if (!slug) return null;
 
@@ -216,11 +219,15 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
 
                 {/* Ratings */}
                 <div className="flex items-center space-x-2">
-                  <div className="flex items-center bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md text-xs font-bold">
-                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 mr-1" />
-                    <span>{product.rating_avg ? product.rating_avg.toFixed(1) : '4.8'}</span>
-                  </div>
-                  <span className="text-xs text-gray-500">({product.rating_count || 1420} verified customer reviews)</span>
+                  {ratingSummary.hasReviews ? (
+                    <div className="flex items-center bg-amber-50 text-amber-700 px-2 py-0.5 rounded-md text-xs font-bold">
+                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 mr-1" />
+                      <span>{ratingSummary.ratingLabel}</span>
+                    </div>
+                  ) : (
+                    <span className="text-xs font-semibold text-gray-500">New</span>
+                  )}
+                  <span className="text-xs text-gray-500">{ratingSummary.reviewLabel}</span>
                 </div>
 
                 {/* Pricing & Stock Status */}

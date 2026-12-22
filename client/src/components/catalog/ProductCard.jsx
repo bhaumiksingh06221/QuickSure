@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Star, ShoppingBag, Heart, Eye, Check } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { PRODUCT_PLACEHOLDER_IMAGE } from '../../config/constants';
+import { formatRatingSummary } from '../../utils/formatters';
 
 export default function ProductCard({
   product,
@@ -15,6 +16,7 @@ export default function ProductCard({
 
   const isWishlisted = wishlist.includes(product.id);
   const isOutOfStock = product.total_stock <= 0 || !product.is_in_stock;
+  const ratingSummary = formatRatingSummary(product.rating_avg, product.rating_count);
 
   const handleQuickAdd = async (e) => {
     e.stopPropagation();
@@ -91,11 +93,15 @@ export default function ProductCard({
             </h3>
 
             <div className="flex items-center space-x-2 mt-1.5">
-              <div className="flex items-center bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded text-xs font-bold">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 mr-1" />
-                <span>{product.rating_avg ? product.rating_avg.toFixed(1) : '4.5'}</span>
-              </div>
-              <span className="text-xs text-gray-400">({product.rating_count || 120} reviews)</span>
+              {ratingSummary.hasReviews ? (
+                <div className="flex items-center bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded text-xs font-bold">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 mr-1" />
+                  <span>{ratingSummary.ratingLabel}</span>
+                </div>
+              ) : (
+                <span className="text-xs font-semibold text-gray-500">New</span>
+              )}
+              <span className="text-xs text-gray-400">({ratingSummary.reviewLabel})</span>
               <span className="text-xs text-gray-400">•</span>
               <span className="text-xs text-gray-500">Sold by {product.seller_name || 'Verified Vendor'}</span>
             </div>
@@ -207,10 +213,14 @@ export default function ProductCard({
             <span className="font-semibold text-indigo-600 uppercase tracking-wider truncate">
               {product.brand || product.category_name || 'QuickSure'}
             </span>
-            <div className="flex items-center text-amber-600 font-bold">
-              <Star className="w-3 h-3 fill-amber-400 text-amber-400 mr-0.5" />
-              <span>{product.rating_avg ? product.rating_avg.toFixed(1) : '4.5'}</span>
-            </div>
+            {ratingSummary.hasReviews ? (
+              <div className="flex items-center text-amber-600 font-bold">
+                <Star className="w-3 h-3 fill-amber-400 text-amber-400 mr-0.5" />
+                <span>{ratingSummary.ratingLabel}</span>
+              </div>
+            ) : (
+              <span className="text-gray-500 font-semibold">New</span>
+            )}
           </div>
 
           <h3 className="text-sm font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors line-clamp-2 min-h-[40px]">
