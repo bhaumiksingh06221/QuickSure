@@ -33,6 +33,7 @@ export default function CategoryBar({
         <div className="flex items-center space-x-2 py-2.5 overflow-x-auto scrollbar-none text-sm font-medium">
           <button
             onClick={() => onSelectCategory('')}
+            aria-pressed={!selectedCategory}
             className={`flex items-center space-x-2 px-3 py-1.5 rounded-full whitespace-nowrap transition-all ${
               !selectedCategory
                 ? 'bg-indigo-600 text-white shadow-xs font-semibold'
@@ -51,6 +52,7 @@ export default function CategoryBar({
               <div key={cat.id} className="relative group shrink-0">
                 <button
                   onClick={() => onSelectCategory(cat.slug)}
+                  aria-pressed={isSelected}
                   className={`flex items-center space-x-2 px-3 py-1.5 rounded-full whitespace-nowrap transition-all ${
                     isSelected
                       ? 'bg-indigo-600 text-white shadow-xs font-semibold'
