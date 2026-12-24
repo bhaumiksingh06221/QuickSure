@@ -291,7 +291,7 @@ function MainContent() {
                     ? `Search results for "${searchTerm}"`
                     : 'Explore All Verified Products'}
                 </h1>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p aria-live="polite" aria-atomic="true" className="text-xs text-gray-500 mt-0.5">
                   Showing {products.length} of {totalProducts} verified merchant listings
                 </p>
               </div>
