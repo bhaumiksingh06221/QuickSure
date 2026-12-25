@@ -67,6 +67,14 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
     };
   }, [slug]);
 
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
   const handleVariantSelect = (variant) => {
     setSelectedVariant(variant);
     setQuantity(1);
