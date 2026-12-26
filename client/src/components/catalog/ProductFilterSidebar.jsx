@@ -64,6 +64,7 @@ export default function ProductFilterSidebar({
         <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
           <button
             onClick={() => onSelectCategory('')}
+            aria-pressed={!selectedCategory}
             className={`w-full text-left text-xs px-2.5 py-1.5 rounded-md flex items-center justify-between transition-colors ${
               !selectedCategory ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'text-gray-700 hover:bg-gray-50'
             }`}
@@ -75,6 +76,7 @@ export default function ProductFilterSidebar({
             <button
               key={cat.id}
               onClick={() => onSelectCategory(cat.slug)}
+              aria-pressed={selectedCategory === cat.slug}
               className={`w-full text-left text-xs px-2.5 py-1.5 rounded-md flex items-center justify-between transition-colors ${
                 selectedCategory === cat.slug ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'text-gray-700 hover:bg-gray-50'
               }`}
