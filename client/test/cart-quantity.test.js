@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { addGuestCartQuantity, getCartVariantId, normalizeGuestCartQuantity } from '../src/utils/cart.js'
+import { addGuestCartQuantity, getCartVariantId, normalizeGuestCartQuantity, parseGuestCartItems } from '../src/utils/cart.js'
 
 test('floors fractional quantities to a whole item', () => {
   assert.equal(normalizeGuestCartQuantity(2.8), 2)
@@ -15,6 +15,14 @@ test('keeps guest-cart quantities between one and ten', () => {
 test('uses one item for non-numeric quantities', () => {
   assert.equal(normalizeGuestCartQuantity('not-a-number'), 1)
   assert.equal(normalizeGuestCartQuantity(Number.NaN), 1)
+})
+
+test('restores persisted guest carts only when the stored JSON is an array', () => {
+  const items = [{ id: 'guest-1', quantity: 2 }]
+  assert.deepEqual(parseGuestCartItems(JSON.stringify(items)), items)
+  assert.deepEqual(parseGuestCartItems('{"quantity":2}'), [])
+  assert.deepEqual(parseGuestCartItems('not-json'), [])
+  assert.deepEqual(parseGuestCartItems(null), [])
 })
 
 test('recalculates a guest-cart item total when adding to an existing item', () => {

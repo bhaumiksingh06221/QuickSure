@@ -4,6 +4,15 @@ export const normalizeGuestCartQuantity = (quantity) => {
   return Math.min(10, Math.max(1, Math.floor(parsedQuantity)));
 };
 
+export const parseGuestCartItems = (storedCart) => {
+  try {
+    const items = JSON.parse(storedCart || '[]');
+    return Array.isArray(items) ? items : [];
+  } catch {
+    return [];
+  }
+};
+
 export const addGuestCartQuantity = (item, quantity) => {
   const nextQuantity = Math.min(
     10,

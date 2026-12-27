@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import api from '../services/api';
 import { useAuth } from './AuthContext';
 import { STORAGE_KEYS } from '../config/constants';
-import { addGuestCartQuantity, getCartVariantId, normalizeGuestCartQuantity } from '../utils/cart.js';
+import { addGuestCartQuantity, getCartVariantId, normalizeGuestCartQuantity, parseGuestCartItems } from '../utils/cart.js';
 
 const CartContext = createContext(null);
 
@@ -53,7 +53,7 @@ export function CartProvider({ children }) {
       // Guest mode - load from localStorage
       try {
         const local = localStorage.getItem(GUEST_CART_STORAGE_KEY);
-        setItems(local ? JSON.parse(local) : []);
+        setItems(parseGuestCartItems(local));
       } catch {
         setItems([]);
       }
