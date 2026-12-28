@@ -10,6 +10,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { useOrders } from '../../context/OrderContext';
+import { formatDate } from '../../utils/formatters';
 
 export default function OrderHistory({ isOpen, onClose, onOpenTracker }) {
   const { orders, fetchMyOrders, fetchOrderById, loading } = useOrders();
@@ -114,7 +115,7 @@ export default function OrderHistory({ isOpen, onClose, onOpenTracker }) {
                   </div>
                 </div>
                 <div className="text-xs text-slate-500">
-                  Placed on {new Date(selectedOrder.created_at).toLocaleDateString()} • Total: ₹{Number(selectedOrder.total_amount).toFixed(2)}
+                  Placed on {formatDate(selectedOrder.created_at)} • Total: ₹{Number(selectedOrder.total_amount).toFixed(2)}
                 </div>
               </div>
 
@@ -198,7 +199,7 @@ export default function OrderHistory({ isOpen, onClose, onOpenTracker }) {
                       </span>
                     </div>
                     <div className="text-[11px] text-slate-400">
-                      {new Date(o.created_at).toLocaleDateString()} • {o.sub_orders_count || 1} package(s)
+                      {formatDate(o.created_at)} • {o.sub_orders_count || 1} package(s)
                     </div>
                   </div>
 
