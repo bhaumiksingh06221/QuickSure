@@ -17,6 +17,7 @@ import api from '../../services/api';
 import { useCart } from '../../context/CartContext';
 import { PRODUCT_PLACEHOLDER_IMAGE } from '../../config/constants';
 import { formatRatingSummary } from '../../utils/formatters';
+import { MAX_CART_QUANTITY } from '../../utils/cart';
 
 export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
   const { addToCart } = useCart();
@@ -112,6 +113,9 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
   };
 
   const ratingSummary = formatRatingSummary(product?.rating_avg, product?.rating_count);
+  const maxQuantity = selectedVariant
+    ? Math.min(selectedVariant.stock_quantity, MAX_CART_QUANTITY)
+    : 0;
 
   if (!slug) return null;
 
@@ -324,8 +328,8 @@ export default function ProductDetailModal({ slug, onClose, onOpenCart }) {
                       {quantity}
                     </span>
                     <button
-                      onClick={() => setQuantity((q) => Math.min(selectedVariant?.stock_quantity || 1, q + 1))}
-                      disabled={!selectedVariant || quantity >= selectedVariant.stock_quantity}
+                      onClick={() => setQuantity((q) => Math.min(maxQuantity, q + 1))}
+                      disabled={!selectedVariant || quantity >= maxQuantity}
                       className="p-2 hover:bg-gray-200 text-gray-600 disabled:opacity-40 transition-colors"
                       aria-label="Increase quantity"
                     >

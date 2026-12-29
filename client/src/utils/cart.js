@@ -1,7 +1,9 @@
+export const MAX_CART_QUANTITY = 10;
+
 export const normalizeGuestCartQuantity = (quantity) => {
   const parsedQuantity = Number(quantity);
   if (!Number.isFinite(parsedQuantity)) return 1;
-  return Math.min(10, Math.max(1, Math.floor(parsedQuantity)));
+  return Math.min(MAX_CART_QUANTITY, Math.max(1, Math.floor(parsedQuantity)));
 };
 
 export const parseGuestCartItems = (storedCart) => {
@@ -15,7 +17,7 @@ export const parseGuestCartItems = (storedCart) => {
 
 export const addGuestCartQuantity = (item, quantity) => {
   const nextQuantity = Math.min(
-    10,
+    MAX_CART_QUANTITY,
     item.quantity + normalizeGuestCartQuantity(quantity)
   );
   return {
