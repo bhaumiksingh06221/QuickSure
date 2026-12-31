@@ -30,6 +30,7 @@ test('formatRatingSummary displays actual ratings and singular review counts', (
 test('formatDate returns N/A for missing and invalid dates', () => {
   assert.equal(formatDate(''), 'N/A')
   assert.equal(formatDate('not-a-date'), 'N/A')
+  assert.equal(formatDate('2026-02-30'), 'N/A')
 })
 
 test('formatDateTime returns N/A for missing and invalid dates', () => {
@@ -38,6 +39,7 @@ test('formatDateTime returns N/A for missing and invalid dates', () => {
 })
 
 test('formatters return readable output for valid date strings', () => {
+  assert.equal(formatDate('2026-12-01'), '1 Dec 2026')
   assert.notEqual(formatDate('2026-12-01T12:00:00.000Z'), 'N/A')
   assert.notEqual(formatDateTime('2026-12-01T12:00:00.000Z'), 'N/A')
 })

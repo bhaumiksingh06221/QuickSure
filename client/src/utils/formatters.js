@@ -30,6 +30,15 @@ export const formatRatingSummary = (rating, reviewCount) => {
 
 const parseDate = (dateString) => {
   if (!dateString) return null;
+  if (typeof dateString === 'string') {
+    const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString);
+    if (dateOnly) {
+      const [, year, month, day] = dateOnly.map(Number);
+      const localDate = new Date(year, month - 1, day);
+      if (localDate.getFullYear() !== year || localDate.getMonth() !== month - 1 || localDate.getDate() !== day) return null;
+      return localDate;
+    }
+  }
   const date = new Date(dateString);
   return Number.isNaN(date.getTime()) ? null : date;
 };
