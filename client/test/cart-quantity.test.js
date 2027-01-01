@@ -43,6 +43,15 @@ test('caps duplicate guest-cart additions and recalculates the capped total', ()
   })
 })
 
+test('normalizes a stored string quantity before adding more items', () => {
+  const item = { unit_price: 8, quantity: '2', total_price: 16 }
+  assert.deepEqual(addGuestCartQuantity(item, 3), {
+    unit_price: 8,
+    quantity: 5,
+    total_price: 40,
+  })
+})
+
 test('resolves cart variant IDs from strings or variant objects', () => {
   assert.equal(getCartVariantId('variant-123'), 'variant-123')
   assert.equal(getCartVariantId({ id: 'variant-456' }), 'variant-456')

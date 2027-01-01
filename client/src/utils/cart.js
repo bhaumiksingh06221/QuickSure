@@ -16,9 +16,10 @@ export const parseGuestCartItems = (storedCart) => {
 };
 
 export const addGuestCartQuantity = (item, quantity) => {
+  const currentQuantity = normalizeGuestCartQuantity(item.quantity);
   const nextQuantity = Math.min(
     MAX_CART_QUANTITY,
-    item.quantity + normalizeGuestCartQuantity(quantity)
+    currentQuantity + normalizeGuestCartQuantity(quantity)
   );
   return {
     ...item,
