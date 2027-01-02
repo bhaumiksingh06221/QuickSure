@@ -12,7 +12,12 @@ const api = axios.create({
 // Request interceptor to attach Bearer JWT if present
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN);
+    let token = null;
+    try {
+      token = localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN);
+    } catch {
+      // Storage may be unavailable in restricted browser contexts.
+    }
     config.headers['X-Request-Source'] = 'quicksure-web';
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
